@@ -1,4 +1,12 @@
 ---
+
+- name: Debug | var expiry
+  ansible.builtin.debug:
+    var: adduser_expires
+  when:
+    - adduser_expires is defined
+    - adduser_expires != -1
+
 - name: Add user {{ adduser_user_name }}
   ansible.builtin.user:
     name: "{{ adduser_user_name }}"
